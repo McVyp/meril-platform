@@ -19,6 +19,7 @@ async def lifespan(app: FastAPI):
     app.state.model = TextEmbedding(MODEL_ID, threads=int(threads) if threads else None)
     yield
 
+
 app = FastAPI(lifespan=lifespan)
 
 
