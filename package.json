@@ -11,6 +11,7 @@
     "format:proto": "buf format -w"
   },
   "devDependencies": {
+    "@types/k6": "^2.4.1",
     "prettier": "^3.10.1",
     "turbo": "latest"
   },

@@ -15,9 +15,9 @@ MODEL_ID = os.environ.get(
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.model = TextEmbedding(MODEL_ID)
+    threads = os.environ.get("EMBEDDING_THREADS")
+    app.state.model = TextEmbedding(MODEL_ID, threads=int(threads) if threads else None)
     yield
-
 
 app = FastAPI(lifespan=lifespan)
 

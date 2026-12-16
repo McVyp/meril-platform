@@ -1,4 +1,3 @@
-
 # Meril
 
 Meril is a live streaming platform supporting both desktop (RTMP) and mobile (WHIP) broadcasting.
@@ -170,6 +169,19 @@ flowchart LR
   NN --> Out[Recommended videos]
 ```
 
+## Performance
+
+Load-tested search and recommendations with k6 at up to 200 requests/s, on a local setup with 10,000 seeded videos.
+
+| p95 latency     | Before | After |
+| --------------- | ------ | ----- |
+| Search          | 9.44 s | 38 ms |
+| Recommendations | 4.94 s | 14 ms |
+
+The embedder was using about 12 of 16 CPU threads, which slowed down everything else on the machine. Limiting it to one thread per request fixed that, with no failed requests.
+
+Setup, full results and what didn't work: [loadtest/README.md](loadtest/README.md)
+
 ## Local development
 
 1. Start infrastructure:
@@ -184,6 +196,8 @@ flowchart LR
   cd services/api-gateway && npx tsx watch src/index.ts
   cd services/media-processor && uv run python -m src.worker
   cd services/event-consumer && npx tsx watch src/index.ts
+  cd services/embedder && uv run uvicorn main:app --port 8001
+  cd services/recommender && go run .
   cd apps/web && pnpm dev
 ```
 
