@@ -5,15 +5,15 @@ description = "Embeds search queries"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
-    "fastapi>=0.165.0",
+    "fastapi>=0.166.0",
     "fastembed>=0.9.1",
     "numpy>=2.5.5",
-    "uvicorn>=0.54.0",
+    "uvicorn>=0.56.0",
 ]
 
 [dependency-groups]
 dev = [
-    "httpx2>=2.16.2",
+    "httpx2>=2.18.1",
     "pytest>=9.2.0",
 ]
 
