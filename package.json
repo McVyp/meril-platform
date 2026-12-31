@@ -12,7 +12,7 @@
   },
   "devDependencies": {
     "@types/k6": "^2.4.1",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.3",
     "turbo": "latest"
   },
   "packageManager": "pnpm@12.16.1",
